@@ -1,0 +1,80 @@
+"root.app_title" = "Speech To Text";
+"root.app_subtitle" = "Realtime transcription and press-to-talk console";
+"root.console_hint_streaming" = "Streaming transcript pipeline";
+"root.console_hint_bursts" = "Burst capture + punctuation";
+
+"realtime.eyebrow" = "Realtime Stream";
+"realtime.title" = "Realtime Transcription Engine";
+"realtime.subtitle" = "Speak and the text flows in live. Good for meetings, notes, and fast drafting.";
+"realtime.stream.title" = "Signal Stream";
+"realtime.metric.characters" = "Characters";
+"realtime.metric.words" = "Words";
+"realtime.metric.latest_saved" = "Last Saved";
+"realtime.placeholder.title" = "Drop your voice into this waveform panel.";
+"realtime.placeholder.subtitle" = "Hit Start Recording and the recognized text streams here. You can still edit it manually.";
+
+"ptt.eyebrow" = "Press & Speak";
+"ptt.title" = "Press-to-Talk Recording Bay";
+"ptt.subtitle" = "Good for quick notes, one-off prompts, and long-form speech. Release to recognize and punctuate.";
+"ptt.placeholder.title" = "Each release generates a clean recognized segment.";
+"ptt.placeholder.subtitle" = "Hold the center button to speak, then release to recognize and add punctuation.";
+"ptt.release_to_stop" = "Release to stop";
+"ptt.hold_to_start" = "Hold to start";
+"ptt.caption" = "The system auto-transcribes and punctuates after release.";
+
+"common.clear" = "Clear";
+"common.copy" = "Copy";
+"common.save" = "Save";
+"common.start_recording" = "Start Recording";
+"common.stop_recording" = "Stop Recording";
+"common.realtime" = "Realtime";
+"common.push_to_talk" = "Push-to-talk";
+"common.language" = "Language";
+"common.theme" = "Theme";
+"common.auto" = "Auto";
+"common.dark" = "Dark";
+"common.light" = "Light";
+"common.standby" = "Standby";
+"common.live" = "Live";
+"common.idle" = "Idle";
+"common.input_locked" = "Input Locked";
+"common.signal_stream" = "Signal Stream";
+"common.voice_spectrum" = "Voice Spectrum";
+"common.every_segment" = "Per segment";
+"common.saved_to" = "Saved to";
+"common.saved_to_format" = "Saved to %@";
+"common.copied" = "Copied";
+"common.waiting" = "Waiting to start recording";
+"common.mic_ready" = "Mic Ready";
+"common.mic_listening" = "Mic Listening";
+
+"status.ready" = "Ready";
+"status.requesting_permission" = "Requesting permission…";
+"status.recording" = "Recording…";
+"status.transcribing" = "Transcribing…";
+"status.saving" = "Saving…";
+"status.recognizing" = "Recognizing…";
+"status.stopped" = "Stopped";
+"status.copied" = "Copied to clipboard";
+"status.save_succeeded" = "Save succeeded";
+"status.save_failed_format" = "Save failed: %@";
+
+"status.ptt_idle" = "Press and hold to speak";
+"status.ptt_requesting_permission" = "Requesting permission…";
+"status.ptt_recording" = "Recording, release to finish";
+"status.ptt_recognizing" = "Recognizing with punctuation…";
+"status.ptt_done" = "Segment complete";
+"status.ptt_copied" = "Copied to clipboard";
+"status.ptt_error_format" = "Error: %@";
+
+"permission.microphone_denied" = "Microphone permission is required to record.";
+"permission.speech_denied" = "Speech recognition permission is required.";
+"permission.recognizer_unavailable" = "System speech recognition is unavailable.";
+
+"error.recording_failed" = "Recording failed.";
+"error.missing_recording_url" = "Missing recording file.";
+"error.empty_transcript" = "No text available to save.";
+"error.transcription_failed" = "Transcription failed.";
+"error.recognition_failed" = "Recognition failed.";
+"error.empty_result" = "No speech was recognized.";
+"error.dictation_disabled" = "Speech recognition is unavailable until Dictation is enabled in system settings.";

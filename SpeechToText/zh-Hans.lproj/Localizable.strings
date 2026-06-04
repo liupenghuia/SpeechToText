@@ -1,0 +1,80 @@
+"root.app_title" = "语音转文字";
+"root.app_subtitle" = "实时转写与按住说话控制台";
+"root.console_hint_streaming" = "流式转写管线";
+"root.console_hint_bursts" = "分段捕获 + 标点增强";
+
+"realtime.eyebrow" = "实时流";
+"realtime.title" = "实时转写引擎";
+"realtime.subtitle" = "边说边出字，适合会议记录、口述速记和快速整理。";
+"realtime.stream.title" = "信号流";
+"realtime.metric.characters" = "字符";
+"realtime.metric.words" = "词数";
+"realtime.metric.latest_saved" = "最近保存";
+"realtime.placeholder.title" = "把你的声音放进这个波形面板。";
+"realtime.placeholder.subtitle" = "点击开始录音后，识别出的文字会实时流入这里，也可以手动编辑。";
+
+"ptt.eyebrow" = "按住说话";
+"ptt.title" = "按住说话录音舱";
+"ptt.subtitle" = "适合灵感速记、单句输入和长段口述，松开后自动识别并补全标点。";
+"ptt.placeholder.title" = "每次松开，都会生成一段干净的识别文本。";
+"ptt.placeholder.subtitle" = "按住中间按钮说话，松开后会自动识别并加标点。";
+"ptt.release_to_stop" = "松开结束";
+"ptt.hold_to_start" = "按住开始";
+"ptt.caption" = "系统会在松开后自动转写并补全标点。";
+
+"common.clear" = "清空";
+"common.copy" = "复制";
+"common.save" = "保存";
+"common.start_recording" = "开始录音";
+"common.stop_recording" = "停止录音";
+"common.realtime" = "实时转写";
+"common.push_to_talk" = "按住说话";
+"common.language" = "语言";
+"common.theme" = "主题";
+"common.auto" = "自动";
+"common.dark" = "深色";
+"common.light" = "浅色";
+"common.standby" = "待命";
+"common.live" = "直播";
+"common.idle" = "空闲";
+"common.input_locked" = "输入锁定";
+"common.signal_stream" = "信号流";
+"common.voice_spectrum" = "声纹频谱";
+"common.every_segment" = "每段";
+"common.saved_to" = "已保存到";
+"common.saved_to_format" = "已保存到 %@";
+"common.copied" = "已复制";
+"common.waiting" = "等待开始录音";
+"common.mic_ready" = "麦克风就绪";
+"common.mic_listening" = "麦克风监听中";
+
+"status.ready" = "准备就绪";
+"status.requesting_permission" = "正在请求权限…";
+"status.recording" = "正在录音…";
+"status.transcribing" = "正在转写…";
+"status.saving" = "正在保存…";
+"status.recognizing" = "正在识别…";
+"status.stopped" = "已停止";
+"status.copied" = "已复制到剪贴板";
+"status.save_succeeded" = "保存成功";
+"status.save_failed_format" = "保存失败：%@";
+
+"status.ptt_idle" = "按住下方按钮开始说话";
+"status.ptt_requesting_permission" = "正在请求权限…";
+"status.ptt_recording" = "正在录音，松开结束";
+"status.ptt_recognizing" = "正在识别并添加标点…";
+"status.ptt_done" = "识别完成";
+"status.ptt_copied" = "已复制到剪贴板";
+"status.ptt_error_format" = "错误：%@";
+
+"permission.microphone_denied" = "需要麦克风权限才能开始录音。";
+"permission.speech_denied" = "需要语音识别权限才能转写。";
+"permission.recognizer_unavailable" = "系统语音识别不可用。";
+
+"error.recording_failed" = "录音启动失败。";
+"error.missing_recording_url" = "缺少录音文件。";
+"error.empty_transcript" = "没有识别到可保存的文本。";
+"error.transcription_failed" = "转写失败。";
+"error.recognition_failed" = "识别失败。";
+"error.empty_result" = "没有识别到语音内容。";
+"error.dictation_disabled" = "语音识别不可用：请先在系统设置中开启“听写”。";

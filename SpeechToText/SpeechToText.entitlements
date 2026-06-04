@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 启用 App Sandbox（工程已开启，保持一致） -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- 麦克风权限：录音必需 -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<!-- 允许读写用户在 NSSavePanel 中选择的文件：保存 .txt 必需 -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- 语音识别可能需要联网（非本地识别时） -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+</dict>
+</plist>
