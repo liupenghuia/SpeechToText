@@ -1,25 +1,15 @@
 # SpeechToText
 
-macOS speech-to-text app with a console-style interface for realtime dictation and push-to-talk capture.
-
-一款 macOS 语音转文字应用，提供实时转写和按住说话两种模式，界面采用 AI 控制台风格，并支持中英文与系统主题自适应。
-
-## Preview
-
-Screenshots can be added under a `docs/` folder later, for example:
-
-- `docs/realtime.png`
-- `docs/push-to-talk.png`
+SpeechToText is a macOS speech-to-text app with a console-style interface for realtime dictation and push-to-talk capture.
 
 ## Features
 
 - Realtime transcription while you speak
 - Press-and-hold dictation workflow
 - AI console visual design with animated waveform, scanlines, and particles
-- Chinese and English localization
 - Follows macOS light and dark appearance automatically
 - Save, copy, and clear transcript content
-- Menu bar / app coordination support
+- Menu bar and app coordination support
 
 ## Requirements
 
@@ -42,7 +32,7 @@ Screenshots can be added under a `docs/` folder later, for example:
 - Open the `Realtime` tab
 - Click `Start Recording`
 - Speak normally and watch the transcript update live
-- You can manually edit the text at any time
+- Edit the text manually if needed
 - Use `Clear`, `Copy`, and `Save` as needed
 
 ### Push to Talk
@@ -55,14 +45,14 @@ Screenshots can be added under a `docs/` folder later, for example:
 
 ## Keyboard Shortcuts
 
-- `Command + Shift + R` - Start / stop recording
+- `Command + Shift + R` - Start or stop recording
 - `Command + Shift + C` - Copy transcript
 - `Command + Shift + K` - Clear transcript
 - `Command + Shift + O` - Open the last saved location
 
 ## Language and Theme
 
-- The app switches between Chinese and English based on the system language
+- The app follows the system language
 - The UI follows the system light/dark appearance automatically
 
 ## Permissions
