@@ -97,7 +97,7 @@ final class SpeechRecognitionViewModel: ObservableObject {
     }
 
     var lastSavedFilename: String {
-        lastSavedTranscriptURL?.lastPathComponent ?? "无"
+        lastSavedTranscriptURL?.lastPathComponent ?? "—"
     }
 
     // MARK: - 初始化

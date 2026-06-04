@@ -56,6 +56,7 @@ final class PushToTalkViewModel: ObservableObject {
     @Published var isRecording: Bool = false
     /// 当前录音电平 0...1，用于声波动画。
     @Published var audioLevel: Float = 0
+    @Published private(set) var lastSavedTranscriptURL: URL?
 
     // MARK: - 依赖
 
@@ -65,6 +66,10 @@ final class PushToTalkViewModel: ObservableObject {
 
     var isTextEmpty: Bool {
         transcribedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var lastSavedFilename: String {
+        lastSavedTranscriptURL?.lastPathComponent ?? "—"
     }
 
     init() {
@@ -154,7 +159,8 @@ final class PushToTalkViewModel: ObservableObject {
         FileSaveHelper.saveTextToFile(transcribedText) { [weak self] result in
             guard let self else { return }
             switch result {
-            case .success:
+            case .success(let url):
+                self.lastSavedTranscriptURL = url
                 self.status = .done
             case .failure(let error):
                 if case FileSaveHelper.SaveError.cancelled = error {

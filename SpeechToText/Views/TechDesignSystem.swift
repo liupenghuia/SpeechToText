@@ -159,37 +159,29 @@ struct TechPanel<Content: View>: View {
     let cornerRadius: CGFloat
     let content: Content
 
-    init(cornerRadius: CGFloat = 28, @ViewBuilder content: () -> Content) {
+    init(cornerRadius: CGFloat = 20, @ViewBuilder content: () -> Content) {
         self.cornerRadius = cornerRadius
         self.content = content()
     }
 
     var body: some View {
         content
-            .padding(18)
+            .padding(14)
             .background(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(.ultraThinMaterial)
+                    .fill(.thinMaterial)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .stroke(
-                        LinearGradient(
-                            colors: [
-                                Color.white.opacity(colorScheme == .dark ? 0.22 : 0.34),
-                                TechPalette.cyan.opacity(0.34),
-                                Color.white.opacity(0.08)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
+                        Color.white.opacity(colorScheme == .dark ? 0.10 : 0.18),
                         lineWidth: 1
                     )
             )
             .shadow(
                 color: Color.black.opacity(colorScheme == .dark ? 0.35 : 0.10),
-                radius: 26,
-                y: 12
+                radius: 14,
+                y: 6
             )
     }
 }
@@ -398,7 +390,7 @@ struct DataStreamRibbon: View {
             .padding(.horizontal, 12)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(.ultraThinMaterial)
+                    .fill(.thinMaterial)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -563,36 +555,35 @@ struct LiveWaveformStrip: View {
     let active: Bool
 
     var body: some View {
-        HStack(spacing: 5) {
-            ForEach(0..<28, id: \.self) { index in
+        HStack(spacing: 4) {
+            ForEach(0..<24, id: \.self) { index in
                 Capsule()
                     .fill(barColor(for: index))
-                    .frame(width: 4, height: barHeight(for: index))
-                    .shadow(color: barColor(for: index).opacity(active ? 0.45 : 0.0), radius: active ? 4 : 0)
+                    .frame(width: 3, height: barHeight(for: index))
+                    .shadow(color: barColor(for: index).opacity(active ? 0.18 : 0.0), radius: active ? 2 : 0)
                     .animation(.easeOut(duration: 0.12), value: level)
             }
         }
-        .frame(height: 78)
+        .frame(height: 44)
         .frame(maxWidth: .infinity)
     }
 
     private func barHeight(for index: Int) -> CGFloat {
-        let base: CGFloat = active ? 10 : 6
+        let base: CGFloat = active ? 7 : 5
         guard active else { return base }
-        let center = 13.5
+        let center = 11.5
         let distance = abs(Double(index) - center) / center
-        let falloff = 1 - distance * 0.78
-        return base + CGFloat(level) * 56 * falloff
+        let falloff = 1 - distance * 0.82
+        return base + CGFloat(level) * 28 * falloff
     }
 
     private func barColor(for index: Int) -> Color {
         guard active else { return Color.white.opacity(0.16) }
-        let center = 13.5
+        let center = 11.5
         let distance = abs(Double(index) - center) / center
         let blend = 1 - min(max(distance, 0), 1)
         if blend > 0.72 { return TechPalette.mint }
-        if blend > 0.42 { return TechPalette.cyan }
-        return TechPalette.rose
+        return TechPalette.cyan
     }
 }
 

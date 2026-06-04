@@ -10,6 +10,7 @@
 "realtime.metric.characters" = "Characters";
 "realtime.metric.words" = "Words";
 "realtime.metric.latest_saved" = "Last Saved";
+"realtime.metric.mode" = "Mode";
 "realtime.placeholder.title" = "Drop your voice into this waveform panel.";
 "realtime.placeholder.subtitle" = "Hit Start Recording and the recognized text streams here. You can still edit it manually.";
 
@@ -21,6 +22,10 @@
 "ptt.release_to_stop" = "Release to stop";
 "ptt.hold_to_start" = "Hold to start";
 "ptt.caption" = "The system auto-transcribes and punctuates after release.";
+"ptt.metric.characters" = "Characters";
+"ptt.metric.mode" = "Mode";
+"ptt.metric.state" = "State";
+"ptt.metric.latest_saved" = "Last Saved";
 
 "common.clear" = "Clear";
 "common.copy" = "Copy";
@@ -78,3 +83,10 @@
 "error.recognition_failed" = "Recognition failed.";
 "error.empty_result" = "No speech was recognized.";
 "error.dictation_disabled" = "Speech recognition is unavailable until Dictation is enabled in system settings.";
+
+"menu.transcription" = "Transcription";
+"menu.start_recording" = "Start Recording";
+"menu.stop_recording" = "Stop Recording";
+"menu.copy_transcript" = "Copy Transcript";
+"menu.clear_transcript" = "Clear Transcript";
+"menu.open_save_location" = "Open Save Location";

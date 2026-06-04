@@ -22,27 +22,27 @@ struct SpeechToTextApp: App {
         .commands {
             CommandGroup(replacing: .newItem) { }
 
-            CommandMenu("转写") {
-                Button(transcriber.isRecording ? "停止录音" : "开始录音") {
+            CommandMenu(String(localized: "menu.transcription")) {
+                Button(transcriber.isRecording ? String(localized: "menu.stop_recording") : String(localized: "menu.start_recording")) {
                     Task { @MainActor in
                         await transcriber.toggleRecording()
                     }
                 }
                 .keyboardShortcut("r", modifiers: [.command, .shift])
 
-                Button("复制转写") {
+                Button(String(localized: "menu.copy_transcript")) {
                     transcriber.copyTranscriptToPasteboard()
                 }
                 .keyboardShortcut("c", modifiers: [.command, .shift])
                 .disabled(!transcriber.hasTranscript)
 
-                Button("清空转写") {
+                Button(String(localized: "menu.clear_transcript")) {
                     transcriber.clearTranscript()
                 }
                 .keyboardShortcut("k", modifiers: [.command, .shift])
                 .disabled(!transcriber.hasTranscript)
 
-                Button("打开保存位置") {
+                Button(String(localized: "menu.open_save_location")) {
                     transcriber.openLastSavedLocation()
                 }
                 .keyboardShortcut("o", modifiers: [.command, .shift])

@@ -10,6 +10,7 @@
 "realtime.metric.characters" = "字符";
 "realtime.metric.words" = "词数";
 "realtime.metric.latest_saved" = "最近保存";
+"realtime.metric.mode" = "模式";
 "realtime.placeholder.title" = "把你的声音放进这个波形面板。";
 "realtime.placeholder.subtitle" = "点击开始录音后，识别出的文字会实时流入这里，也可以手动编辑。";
 
@@ -21,6 +22,10 @@
 "ptt.release_to_stop" = "松开结束";
 "ptt.hold_to_start" = "按住开始";
 "ptt.caption" = "系统会在松开后自动转写并补全标点。";
+"ptt.metric.characters" = "字符";
+"ptt.metric.mode" = "模式";
+"ptt.metric.state" = "状态";
+"ptt.metric.latest_saved" = "最近保存";
 
 "common.clear" = "清空";
 "common.copy" = "复制";
@@ -78,3 +83,10 @@
 "error.recognition_failed" = "识别失败。";
 "error.empty_result" = "没有识别到语音内容。";
 "error.dictation_disabled" = "语音识别不可用：请先在系统设置中开启“听写”。";
+
+"menu.transcription" = "转写";
+"menu.start_recording" = "开始录音";
+"menu.stop_recording" = "停止录音";
+"menu.copy_transcript" = "复制转写";
+"menu.clear_transcript" = "清空转写";
+"menu.open_save_location" = "打开保存位置";

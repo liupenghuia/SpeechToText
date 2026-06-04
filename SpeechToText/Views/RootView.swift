@@ -2,51 +2,63 @@
 //  RootView.swift
 //  SpeechToText
 //
-//  AI console shell for the two speech workspaces.
+//  Compact app shell for the two speech workspaces.
 //
 
 import SwiftUI
 
 struct RootView: View {
-    @State private var selectedTab = 0
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var selectedMode = 0
+
+    @StateObject private var realtimeViewModel = SpeechRecognitionViewModel()
+    @StateObject private var pttViewModel = PushToTalkViewModel()
 
     var body: some View {
         ZStack {
-            TechBackgroundView()
-            NoiseOverlay()
-                .opacity(0.35)
-            ParticleFieldOverlay()
-                .opacity(0.9)
-            ScanlineOverlay()
-                .opacity(0.55)
+            SciFiBackgroundView()
 
-            VStack(spacing: 16) {
-                ConsoleTopBar(
+            VStack(spacing: ConsoleLayout.sectionSpacing) {
+                AppToolbarView(
+                    selectedMode: $selectedMode,
                     title: L10n.appTitle,
                     subtitle: L10n.appSubtitle,
-                    modeLabel: selectedTab == 0 ? L10n.commonRealtime : L10n.commonPushToTalk,
-                    modeHint: selectedTab == 0 ? L10n.rootConsoleHintStreaming : L10n.rootConsoleHintBursts
+                    statusLabel: activeStatusLabel,
+                    statusTint: activeStatusTint,
+                    statusPulsing: activeIsRecording,
+                    languageLabel: languageLabel
                 )
 
-                TabView(selection: $selectedTab) {
-                    ContentView()
-                        .tag(0)
-                        .tabItem {
-                            Label(L10n.commonRealtime, systemImage: "waveform.badge.mic")
-                        }
-
-                    PushToTalkView()
-                        .tag(1)
-                        .tabItem {
-                            Label(L10n.commonPushToTalk, systemImage: "mic.circle")
-                        }
+                Group {
+                    if selectedMode == 0 {
+                        ContentView(viewModel: realtimeViewModel)
+                    } else {
+                        PushToTalkView(viewModel: pttViewModel)
+                    }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(4)
+                .transition(.opacity.combined(with: .scale(scale: 0.985)))
             }
-            .padding(18)
+            .padding(ConsoleLayout.pagePadding)
         }
-        .frame(minWidth: 1040, minHeight: 820)
+        .frame(minWidth: 980, minHeight: 760)
+        .animation(.easeInOut(duration: 0.18), value: selectedMode)
+    }
+
+    private var activeStatusLabel: String {
+        selectedMode == 0 ? realtimeViewModel.status.displayText : pttViewModel.status.displayText
+    }
+
+    private var activeStatusTint: Color {
+        selectedMode == 0 ? realtimeViewModel.status.indicatorColor : pttViewModel.status.indicatorColor
+    }
+
+    private var activeIsRecording: Bool {
+        selectedMode == 0 ? realtimeViewModel.isRecording : pttViewModel.isRecording
+    }
+
+    private var languageLabel: String {
+        let code = Locale.current.language.languageCode?.identifier ?? "en"
+        return code.hasPrefix("zh") ? "中文" : "EN"
     }
 }
 
