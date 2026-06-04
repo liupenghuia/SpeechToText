@@ -1,103 +1,106 @@
 # SpeechToText
 
-一款 macOS 语音转文字应用，支持两种工作模式：
+macOS speech-to-text app with a console-style interface for realtime dictation and push-to-talk capture.
 
-- 实时转写：边说边显示文本
-- 按住说话：按住按钮说话，松开后自动识别并补全标点
+一款 macOS 语音转文字应用，提供实时转写和按住说话两种模式，界面采用 AI 控制台风格，并支持中英文与系统主题自适应。
 
-界面采用 AI 控制台风格，并支持：
+## Preview
 
-- 中英文国际化
-- 跟随系统深色 / 浅色外观自动切换
-- 顶部实时数据流状态栏
-- 波形、扫描线、粒子等动效
+Screenshots can be added under a `docs/` folder later, for example:
 
-## 运行环境
+- `docs/realtime.png`
+- `docs/push-to-talk.png`
+
+## Features
+
+- Realtime transcription while you speak
+- Press-and-hold dictation workflow
+- AI console visual design with animated waveform, scanlines, and particles
+- Chinese and English localization
+- Follows macOS light and dark appearance automatically
+- Save, copy, and clear transcript content
+- Menu bar / app coordination support
+
+## Requirements
 
 - macOS
 - Xcode
-- 系统需允许麦克风权限
-- 系统需允许语音识别权限
+- Microphone permission
+- Speech recognition permission
 
-## 运行方式
+## Quick Start
 
-1. 用 Xcode 打开 `SpeechToText.xcodeproj`
-2. 选择 `SpeechToText` Scheme
-3. 点击运行
+1. Open `SpeechToText.xcodeproj` in Xcode
+2. Select the `SpeechToText` scheme
+3. Run the app
+4. Allow microphone and speech recognition permissions when prompted
 
-如果第一次启动，系统会弹出权限请求，请允许：
+## Usage
 
-- 麦克风
-- 语音识别
+### Realtime Transcription
 
-## 使用说明
+- Open the `Realtime` tab
+- Click `Start Recording`
+- Speak normally and watch the transcript update live
+- You can manually edit the text at any time
+- Use `Clear`, `Copy`, and `Save` as needed
 
-### 1. 实时转写
+### Push to Talk
 
-在「实时转写」页中：
+- Open the `Push-to-talk` tab
+- Press and hold the center microphone button
+- Release to finish the segment and trigger recognition
+- The recognized text is appended per segment
+- Use `Clear`, `Copy`, and `Save` as needed
 
-- 点击「开始录音」开始实时识别
-- 识别结果会持续显示在文本框中
-- 可以手动编辑文本
-- 支持清空、复制、保存
+## Keyboard Shortcuts
 
-### 2. 按住说话
+- `Command + Shift + R` - Start / stop recording
+- `Command + Shift + C` - Copy transcript
+- `Command + Shift + K` - Clear transcript
+- `Command + Shift + O` - Open the last saved location
 
-在「按住说话」页中：
+## Language and Theme
 
-- 按住中间的麦克风按钮说话
-- 松开后会自动识别当前语音
-- 识别结果会按段累积
-- 支持清空、复制、保存
+- The app switches between Chinese and English based on the system language
+- The UI follows the system light/dark appearance automatically
 
-## 快捷键
+## Permissions
 
-应用内提供以下快捷键：
+The app needs the following permissions to work correctly:
 
-- `Command + Shift + R`：开始 / 停止录音
-- `Command + Shift + C`：复制转写内容
-- `Command + Shift + K`：清空转写内容
-- `Command + Shift + O`：打开最近一次保存位置
+- Microphone
+- Speech Recognition
 
-## 语言与主题
+If transcription does not start, check `System Settings > Privacy & Security` and confirm both permissions are enabled.
 
-- 应用会根据系统语言自动显示中文或英文
-- 应用会跟随系统外观自动切换深色或浅色主题
+## Troubleshooting
 
-## 常见问题
+### No recording starts
 
-### 1. 无法开始录音
+- Make sure microphone permission is granted
+- Make sure speech recognition permission is granted
+- Confirm dictation / speech recognition is available on the system
 
-请确认：
+### No text is recognized
 
-- 已允许麦克风权限
-- 已允许语音识别权限
-- 系统语音识别未被关闭
+- Check that the input device is working
+- Speak clearly and stay close to the microphone
+- Confirm the system speech service is available
 
-### 2. 没有识别结果
+### Save fails
 
-请确认：
+- Make sure there is transcript content to save
+- Check disk access and available space
 
-- 当前输入设备正常
-- 系统语音识别可用
-- 说话时尽量保持清晰、连续
+## Project Structure
 
-### 3. 保存失败
+- `SpeechToText/Views` - Main views and dashboard UI
+- `SpeechToText/ViewModels` - View state and interaction logic
+- `SpeechToText/Services` - Recording and recognition services
+- `SpeechToText/Utilities` - Localization and helper utilities
+- `SpeechToText/en.lproj` / `SpeechToText/zh-Hans.lproj` - Localization resources
 
-请确认：
+## License
 
-- 当前文本不为空
-- 应用有写入文件权限
-- 磁盘空间充足
-
-## 目录结构
-
-- `SpeechToText/Views`：主界面与视觉组件
-- `SpeechToText/ViewModels`：界面状态与交互逻辑
-- `SpeechToText/Services`：录音与识别服务
-- `SpeechToText/Utilities`：本地化与通用工具
-- `SpeechToText/en.lproj` / `SpeechToText/zh-Hans.lproj`：本地化资源
-
-## 许可证
-
-未指定许可证，默认保留所有权利。
+No license has been specified. All rights reserved.
